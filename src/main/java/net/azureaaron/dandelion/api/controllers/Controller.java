@@ -6,7 +6,10 @@ import io.github.notenoughupdates.moulconfig.processor.ProcessedOption;
 import net.azureaaron.dandelion.api.Option;
 import net.azureaaron.dandelion.impl.moulconfig.MoulConfigDefinition;
 import net.azureaaron.dandelion.impl.moulconfig.MoulConfigOptionEditorAdapter;
+import net.azureaaron.dandelion.impl.vanilla.VanillaOption;
+import net.azureaaron.dandelion.impl.vanilla.VanillaOptionAdapter;
 import net.azureaaron.dandelion.impl.yacl.YACLControllerAdapter;
+import net.minecraft.client.gui.screens.Screen;
 import org.jetbrains.annotations.ApiStatus;
 import org.jspecify.annotations.Nullable;
 
@@ -26,5 +29,10 @@ public sealed interface Controller<T> permits BooleanController, ColourControlle
 	@SuppressWarnings("unchecked")
 	default ControllerBuilder<T> controllerYACL(dev.isxander.yacl3.api.Option<T> yaclOption, Class<T> type) {
 		return YACLControllerAdapter.toYaclControllerBuilder(yaclOption, type, this);
+	}
+
+	@ApiStatus.Experimental
+	default VanillaOption controllerVanilla(Screen screen, Option<T> option) {
+		return VanillaOptionAdapter.createControlledOption(screen, option, this);
 	}
 }

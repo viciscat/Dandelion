@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import net.azureaaron.dandelion.impl.vanilla.VanillaCategoriesScreen;
 import org.apache.commons.lang3.function.TriFunction;
 
 import net.azureaaron.dandelion.api.ConfigCategory;
@@ -38,6 +39,7 @@ public class DandelionConfigScreenImpl<T> implements DandelionConfigScreen {
 		Objects.requireNonNull(configType, "configType must not be null");
 		return switch (configType) {
 			case ConfigType.YACL -> YACLScreenAdapter.generateYaclScreen(this.manager, this.title, this.categories, parent);
+			case ConfigType.VANILLA -> new VanillaCategoriesScreen(this.manager, this.title, this.categories, parent);
 			case ConfigType.MOUL_CONFIG -> new MoulConfigAdapter(this.manager, this.title).generateMoulConfigScreen(this.categories, parent, this.search);
 		};
 	}
