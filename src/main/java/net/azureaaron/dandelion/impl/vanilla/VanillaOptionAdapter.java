@@ -11,6 +11,7 @@ import net.azureaaron.dandelion.api.controllers.FloatController;
 import net.azureaaron.dandelion.api.controllers.IntegerController;
 import net.azureaaron.dandelion.api.controllers.NumberController;
 import net.azureaaron.dandelion.api.controllers.StringController;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
@@ -62,16 +63,16 @@ public class VanillaOptionAdapter {
 		return new VanillaOption(switch (controller) {
 			case BooleanController booleanController -> {
 
-				Component on = switch (booleanController.style()) {
+				Component on = (switch (booleanController.style()) {
 					case ON_OFF -> CommonComponents.OPTION_ON;
 					case YES_NO -> CommonComponents.GUI_YES;
 					case TRUE_FALSE -> Component.literal("True");
-				};
-				Component off = switch (booleanController.style()) {
+				}).copy().withStyle(ChatFormatting.GREEN);
+				Component off = (switch (booleanController.style()) {
 					case ON_OFF -> CommonComponents.OPTION_OFF;
 					case YES_NO -> CommonComponents.GUI_NO;
 					case TRUE_FALSE -> Component.literal("False");
-				};
+				}).copy().withStyle(ChatFormatting.RED);
 				Option<Boolean> booleanOption = (Option<Boolean>) option;
 				CycleButton<Boolean> button = CycleButton.booleanBuilder(on, off, booleanOption.binding().get())
 					.withTooltip(ignored -> tooltip)
@@ -84,7 +85,8 @@ public class VanillaOptionAdapter {
 			}
 			case EnumController<?> enumController -> {
 				Option<Enum<?>> enumOption = (Option<Enum<?>>) option;
-				CycleButton<Enum<?>> button = CycleButton.builder((Function<Enum<?>, Component>) enumController.formatter(), enumOption.binding().get())
+				Function<Enum<?>, Component> formatter = (Function<Enum<?>, Component>) enumController.formatter();
+				CycleButton<Enum<?>> button = CycleButton.<Enum<?>>builder(e -> formatter.apply(e).copy().withStyle(ChatFormatting.YELLOW), enumOption.binding().get())
 					.withTooltip(o -> tooltip)
 					.withValues(enumOption.type().getEnumConstants())
 					.create(option.name(), (cb, b) -> {
